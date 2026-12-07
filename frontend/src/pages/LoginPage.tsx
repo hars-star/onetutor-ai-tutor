@@ -19,7 +19,7 @@ export function LoginPage() {
     setLoading(true);
     try {
       const loggedIn = await login(email, password);
-      navigate(loggedIn.role === 'ADMIN' ? '/admin' : '/app/dashboard');
+      navigate(loggedIn.role === 'ADMIN' ? '/admin' : '/app/home');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to sign in');
     } finally {

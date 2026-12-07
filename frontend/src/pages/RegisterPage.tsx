@@ -70,7 +70,7 @@ export function RegisterPage() {
         subjectPreferences,
         learningGoals,
       });
-      navigate('/app/dashboard');
+      navigate('/app/home');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Registration failed');
     } finally {

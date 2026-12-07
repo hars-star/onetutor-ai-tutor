@@ -1,3 +1,4 @@
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -8,37 +9,100 @@ import { AppShell } from './components/layout/AppShell';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
-import { HomeCommandCenterPage } from './pages/HomeCommandCenterPage';
-import { MyLearningPage } from './pages/MyLearningPage';
-import { TutorPage } from './pages/TutorPage';
-import { DiscoverPage } from './pages/DiscoverPage';
-import { LearningPathsPage } from './pages/LearningPathsPage';
-import { CoursesPage } from './pages/CoursesPage';
-import { CourseDetailPage } from './pages/CourseDetailPage';
-import { SubjectLibraryPage } from './pages/SubjectLibraryPage';
-import { InteractiveLessonsPage } from './pages/InteractiveLessonsPage';
-import { FlashcardsPage } from './pages/FlashcardsPage';
-import { NotesPage } from './pages/NotesPage';
-import { QuizPage } from './pages/QuizPage';
-import { MockExamsPage } from './pages/MockExamsPage';
-import { ChallengesPage } from './pages/ChallengesPage';
-import { MistakeNotebookPage } from './pages/MistakeNotebookPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { KnowledgeMapPage } from './pages/KnowledgeMapPage';
-import { LearningGapsPage } from './pages/LearningGapsPage';
-import { StudyPlanPage } from './pages/StudyPlanPage';
-import { LeaderboardPage } from './pages/LeaderboardPage';
-import { AchievementsPage } from './pages/AchievementsPage';
-import { StudyGroupsPage } from './pages/StudyGroupsPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { IntegrationsPage } from './pages/IntegrationsPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
+
+const HomeCommandCenterPage = lazy(() =>
+  import('./pages/HomeCommandCenterPage').then((m) => ({ default: m.HomeCommandCenterPage }))
+);
+const MyLearningPage = lazy(() =>
+  import('./pages/MyLearningPage').then((m) => ({ default: m.MyLearningPage }))
+);
+const TutorPage = lazy(() =>
+  import('./pages/TutorPage').then((m) => ({ default: m.TutorPage }))
+);
+const DiscoverPage = lazy(() =>
+  import('./pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage }))
+);
+const LearningPathsPage = lazy(() =>
+  import('./pages/LearningPathsPage').then((m) => ({ default: m.LearningPathsPage }))
+);
+const CoursesPage = lazy(() =>
+  import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage }))
+);
+const CourseDetailPage = lazy(() =>
+  import('./pages/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage }))
+);
+const SubjectLibraryPage = lazy(() =>
+  import('./pages/SubjectLibraryPage').then((m) => ({ default: m.SubjectLibraryPage }))
+);
+const InteractiveLessonsPage = lazy(() =>
+  import('./pages/InteractiveLessonsPage').then((m) => ({ default: m.InteractiveLessonsPage }))
+);
+const FlashcardsPage = lazy(() =>
+  import('./pages/FlashcardsPage').then((m) => ({ default: m.FlashcardsPage }))
+);
+const NotesPage = lazy(() =>
+  import('./pages/NotesPage').then((m) => ({ default: m.NotesPage }))
+);
+const QuizPage = lazy(() =>
+  import('./pages/QuizPage').then((m) => ({ default: m.QuizPage }))
+);
+const MockExamsPage = lazy(() =>
+  import('./pages/MockExamsPage').then((m) => ({ default: m.MockExamsPage }))
+);
+const ChallengesPage = lazy(() =>
+  import('./pages/ChallengesPage').then((m) => ({ default: m.ChallengesPage }))
+);
+const MistakeNotebookPage = lazy(() =>
+  import('./pages/MistakeNotebookPage').then((m) => ({ default: m.MistakeNotebookPage }))
+);
+const AnalyticsPage = lazy(() =>
+  import('./pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
+);
+const KnowledgeMapPage = lazy(() =>
+  import('./pages/KnowledgeMapPage').then((m) => ({ default: m.KnowledgeMapPage }))
+);
+const LearningGapsPage = lazy(() =>
+  import('./pages/LearningGapsPage').then((m) => ({ default: m.LearningGapsPage }))
+);
+const StudyPlanPage = lazy(() =>
+  import('./pages/StudyPlanPage').then((m) => ({ default: m.StudyPlanPage }))
+);
+const LeaderboardPage = lazy(() =>
+  import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage }))
+);
+const AchievementsPage = lazy(() =>
+  import('./pages/AchievementsPage').then((m) => ({ default: m.AchievementsPage }))
+);
+const StudyGroupsPage = lazy(() =>
+  import('./pages/StudyGroupsPage').then((m) => ({ default: m.StudyGroupsPage }))
+);
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage }))
+);
+const IntegrationsPage = lazy(() =>
+  import('./pages/IntegrationsPage').then((m) => ({ default: m.IntegrationsPage }))
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+    </div>
+  );
+}
 
 function AppPage({ children }: { children: React.ReactNode }) {
   return (
     <ProtectedRoute>
-      <AppShell>{children}</AppShell>
+      <AppShell>
+        <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+      </AppShell>
     </ProtectedRoute>
   );
 }
@@ -100,7 +164,9 @@ export function App() {
                   element={
                     <ProtectedRoute allowedRoles={['ADMIN']}>
                       <AppShell>
-                        <AdminDashboardPage />
+                        <Suspense fallback={<RouteFallback />}>
+                          <AdminDashboardPage />
+                        </Suspense>
                       </AppShell>
                     </ProtectedRoute>
                   }
