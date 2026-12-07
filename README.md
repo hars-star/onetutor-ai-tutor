@@ -249,3 +249,5 @@ cd ../frontend && npm run build
 ## Hackathon Project Description
 
 Developed as a full-stack technical EdTech project for the **Smart India Hackathon**, **OneTutor — A Tutor for Every Learner** addresses the gap between passive content-delivery apps and real 1-on-1 human tutoring. By combining a closed-loop diagnostic workflow (`Diagnose -> Explain -> Practice -> Verify -> Adapt`) with PostgreSQL-backed mastery tracking and adaptive AI explanations, OneTutor ensures learners build genuine, verifiable understanding rather than merely accumulating screen time.
+
+- **Project Presentation Deck:** [ONETUTOR — A Tutor for Every Learner (PDF)](<./docs/ONETUTOR — A Tutor for Every Learner (2).pdf>)
