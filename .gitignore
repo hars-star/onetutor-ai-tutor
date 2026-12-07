@@ -44,3 +44,10 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Intermediate video production artifacts & temporary browser profiles
+OneTutor-Demo-Video/recordings/
+OneTutor-Demo-Video/scenes/
+OneTutor-Demo-Video/audio/
+OneTutor-Demo-Video/*.py
+OneTutor-Demo-Video/*.mjs

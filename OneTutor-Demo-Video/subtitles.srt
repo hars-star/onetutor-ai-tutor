@@ -1,0 +1,32 @@
+1
+00:00:00,150 --> 00:00:07,710
+Every learner is unique — yet classrooms teach at one pace, leaving hidden gaps unsolved.
+
+2
+00:00:07,960 --> 00:00:17,608
+Meet OneTutor — an adaptive AI Learning OS powered by Google Gemini 3.5 Flash Lite.
+
+3
+00:00:17,860 --> 00:00:26,404
+Measures verified quiz accuracy and diagnoses weak topics instead of passive screen time.
+
+4
+00:00:26,650 --> 00:00:36,634
+Live Gemini AI Tutor: diagnoses misconceptions, explains simpler on demand, and guides step by step.
+
+5
+00:00:41,700 --> 00:00:50,724
+Seamless multilingual Gemini tutoring across English, Hindi, and Gujarati.
+
+6
+00:00:51,750 --> 00:01:00,102
+Quiz Arena generates live Gemini MCQ and short-answer assessments tailored to mastery.
+
+7
+00:01:00,800 --> 00:01:08,048
+Interactive Knowledge Maps and real-time gap remediation drive genuine mastery.
+
+8
+00:01:08,300 --> 00:01:10,964
+OneTutor — A Tutor for Every Learner.
+
