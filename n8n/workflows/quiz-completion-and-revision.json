@@ -1,0 +1,37 @@
+{
+  "name": "OneTutor - Quiz Completion & Weak Topic Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "onetutor-events",
+        "responseMode": "onReceived"
+      },
+      "name": "OneTutor Event Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.body.event}}",
+              "value2": "QUIZ_COMPLETION_NOTIFICATION"
+            }
+          ]
+        }
+      },
+      "name": "Route Quiz Notifications",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "OneTutor Event Webhook": {
+      "main": [[{ "node": "Route Quiz Notifications", "type": "main", "index": 0 }]]
+    }
+  }
+}

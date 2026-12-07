@@ -1,0 +1,22 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-6-progress
+spec:
+  metadata:
+    name: test-6-progress
+    type: GET
+  req:
+    method: GET
+    url: /api/progress/overview
+    header:
+      Authorization: Bearer {{AUTH_TOKEN}}
+    body: ""
+  resp:
+    status_code: 200
+    header:
+      Content-Type: application/json
+    body: '{"success":true}'
+  deps: []
+  assertions:
+    noise:
+      - body.data

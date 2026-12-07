@@ -1,0 +1,23 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-5-quiz-generate
+spec:
+  metadata:
+    name: test-5-quiz-generate
+    type: POST
+  req:
+    method: POST
+    url: /api/quizzes/generate
+    header:
+      Content-Type: application/json
+      Authorization: Bearer {{AUTH_TOKEN}}
+    body: '{"subjectId":"{{SUBJECT_ID}}","topicId":"{{TOPIC_ID}}","difficulty":"ADAPTIVE","language":"ENGLISH","questionCount":4,"includeShortAnswer":true}'
+  resp:
+    status_code: 201
+    header:
+      Content-Type: application/json
+    body: '{"success":true}'
+  deps: []
+  assertions:
+    noise:
+      - body.data.quiz

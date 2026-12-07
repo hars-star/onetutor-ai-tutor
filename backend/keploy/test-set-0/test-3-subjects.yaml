@@ -1,0 +1,22 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-3-subjects
+spec:
+  metadata:
+    name: test-3-subjects
+    type: GET
+  req:
+    method: GET
+    url: /api/subjects
+    header:
+      Accept: application/json
+    body: ""
+  resp:
+    status_code: 200
+    header:
+      Content-Type: application/json
+    body: '{"success":true}'
+  deps: []
+  assertions:
+    noise:
+      - body.data.subjects

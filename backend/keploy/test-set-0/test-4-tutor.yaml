@@ -1,0 +1,25 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-4-tutor
+spec:
+  metadata:
+    name: test-4-tutor
+    type: POST
+  req:
+    method: POST
+    url: /api/tutor/message
+    header:
+      Content-Type: application/json
+      Authorization: Bearer {{AUTH_TOKEN}}
+    body: '{"subjectId":"{{SUBJECT_ID}}","topicId":"{{TOPIC_ID}}","language":"ENGLISH","grade":"Grade 9","difficulty":"FOUNDATIONAL","actionType":"ASK","message":"Why do we isolate x by doing the same operation to both sides?"}'
+  resp:
+    status_code: 201
+    header:
+      Content-Type: application/json
+    body: '{"success":true}'
+  deps: []
+  assertions:
+    noise:
+      - body.data.conversationId
+      - body.data.userMessage
+      - body.data.assistantMessage

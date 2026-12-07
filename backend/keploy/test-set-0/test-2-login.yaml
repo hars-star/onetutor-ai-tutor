@@ -1,0 +1,24 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-2-login
+spec:
+  metadata:
+    name: test-2-login
+    type: POST
+  req:
+    method: POST
+    url: /api/auth/login
+    header:
+      Content-Type: application/json
+    body: '{"email":"student@onetutor.edu","password":"Student@123"}'
+  resp:
+    status_code: 200
+    header:
+      Content-Type: application/json
+    body: '{"success":true,"data":{"user":{"email":"student@onetutor.edu","role":"STUDENT"}}}'
+  deps: []
+  assertions:
+    noise:
+      - body.data.token
+      - body.data.user.id
+      - body.data.user.profile

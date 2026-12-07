@@ -1,0 +1,25 @@
+version: api.keploy.io/v1beta1
+path: "."
+command: "node dist/src/index.js"
+port: 5000
+proxyPort: 16789
+dnsPort: 26789
+debug: false
+disableTele: false
+inDocker: false
+buildDelay: 10
+test:
+  selectedTests: {}
+  ignoredTests: {}
+  globalNoise:
+    global:
+      header:
+        date: []
+        etag: []
+      body:
+        timestamp: []
+        uptimeSeconds: []
+        latencyMs: []
+        createdAt: []
+        updatedAt: []
+        token: []

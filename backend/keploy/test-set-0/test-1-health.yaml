@@ -1,0 +1,24 @@
+version: api.keploy.io/v1beta1
+kind: Http
+name: test-1-health
+spec:
+  metadata:
+    name: test-1-health
+    type: GET
+  req:
+    method: GET
+    url: /api/health
+    header:
+      Accept: application/json
+    body: ""
+  resp:
+    status_code: 200
+    header:
+      Content-Type: application/json
+    body: '{"success":true,"data":{"status":"healthy"}}'
+  deps: []
+  assertions:
+    noise:
+      - body.data.uptimeSeconds
+      - body.data.timestamp
+      - body.data.database.latencyMs
