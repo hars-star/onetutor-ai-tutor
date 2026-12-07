@@ -56,21 +56,22 @@ Instead of acting like a generic chatbot that simply hands out answers, OneTutor
 ## Key Implemented Features
 
 ### Live Full-Stack & Database-Backed Capabilities
-- **Authentication & Role-Based Access (`STUDENT` / `ADMIN`):** Registration with grade, language, subject preferences, and learning goals; login; `bcryptjs` password hashing; JWT authentication with server-side `tokenVersion` revocation on logout and password change.
-- **AI Personal Tutor Studio:** Conversational tutoring across Mathematics, Physics, Chemistry, Biology, English, and Computer Science in **English**, **Hindi**, or **Gujarati** with **4 Tutor Personalities** (`Patient Teacher`, `Exam Coach`, `Concept Explorer`, `Socratic Mentor`), quick pedagogical modes (`Explain Simpler`, `Show Example`, `Step-by-Step`, `Practice Question`), formula/code formatting, concept diagrams, Olostep citation grounding, **Save to Notes**, and persistent PostgreSQL chat history.
+- **Authentication & Role-Based Access (`STUDENT` / `ADMIN`):** Registration with grade, language, subject preferences, and learning goals; login with automatic redirect to `/app/home` (or `/admin` for administrators); `bcryptjs` password hashing; and JWT authentication with server-side `tokenVersion` revocation on logout and password change.
+- **AI Personal Tutor Studio:** Conversational tutoring across Mathematics, Physics, Chemistry, Biology, English, and Computer Science in **English**, **Hindi**, or **Gujarati** with **4 Tutor Personalities** (`Patient Teacher`, `Exam Coach`, `Concept Explorer`, `Socratic Mentor`), quick pedagogical modes (`Explain Simpler`, `Show Example`, `Step-by-Step`, `Practice Question`), formula/code formatting, concept diagrams, Olostep citation grounding, **Save to Notes**, and persistent PostgreSQL chat history. *(Runs in built-in `adaptive-fallback` mode when `GEMINI_API_KEY` is unset.)*
 - **Adaptive Learning Engine:** Tracks topic mastery (`NOT_STARTED`, `IN_PROGRESS`, `NEEDS_REVISION`, `MASTERED`), flags weak topics (`masteryScore < 60` or `repeatedMistakes >= 2`), dynamically steps difficulty (`FOUNDATIONAL` / `INTERMEDIATE` / `ADVANCED`), tracks genuine study streaks, and generates prioritized remediation study plans.
-- **AI Quiz & Assessment Engine:** Generates MCQ and Short-Answer quizzes (`ADAPTIVE` or manual difficulty), evaluates short answers semantically with Gemini (or keyword rubric fallback), stores full attempt history and per-question feedback, and routes missed concepts into the Mistake Notebook.
+- **AI Quiz & Assessment Engine:** Generates MCQ and Short-Answer quizzes (`ADAPTIVE` or manual difficulty), evaluates short answers via Gemini (or keyword rubric fallback when no API key is configured), stores full attempt history and per-question feedback, and routes missed concepts into the Mistake Notebook.
 - **Learning Analytics & Progress Reports:** Interactive Recharts visualizations, subject mastery heatmap, topic mastery ledger, and downloadable `.txt` progress reports.
+- **Settings & Light/Dark Appearance:** Profile preferences (`languagePreference`, `grade`, `targetSubjects`, `learningGoal`), interactive Light/Dark workspace theme selector, and secure password rotation.
 - **Admin Command Center:** Protected `ADMIN` workspace with live PostgreSQL telemetry, user management (activate/deactivate accounts), subject statistics, recent student assessment logs, and system health diagnostics.
 
-### Interactive Learning OS & Demonstration Modules
-> *Note: To provide a complete commercial product experience out of the box, the Learning Studio catalog, sample exam countdowns, 30-day baseline chart, and peer community rankings combine live PostgreSQL user records with clearly badged demonstration datasets in `frontend/src/data/`.*
+### Demonstration & Sample Curriculum Datasets (`frontend/src/data/`)
+> *Transparency Note: To provide a complete Learning OS experience out of the box, the catalog cards, baseline charts, and community datasets below rely on structured sample datasets in `frontend/src/data/`, visibly badged in the UI alongside live PostgreSQL metrics.*
 
-- **AI Learning Studio:** 12 sample courses (including *Mathematics Mastery*, *Physics Fundamentals*, *Chemistry Explorer*, *Biology Essentials*, *English Communication*, and *Computer Science Foundations*) and 72 interactive lessons with chapter walkthroughs, checkpoints, and downloadable Markdown notes.
-- **Exam Prep Arena & Mistake Notebook:** 108-question curated practice bank, 4 timed mock exams with countdown auto-submit, question navigator, review flags, and an interactive Mistake Notebook for retrying missed questions.
-- **Flashcards, Notes & Knowledge Map:** 3D-flip spaced-repetition flashcards (`Again` / `Hard` / `Good` / `Easy`), Markdown notes workspace, and hierarchical `Subject -> Chapter -> Topic` Knowledge Map.
+- **AI Learning Studio Catalog:** 12 sample courses (including *Mathematics Mastery*, *Physics Fundamentals*, *Chemistry Explorer*, *Biology Essentials*, *English Communication*, and *Computer Science Foundations*) and 72 interactive lessons with chapter walkthroughs, checkpoints, and downloadable Markdown notes.
+- **Curated Practice & Mock Exams:** 108-question curated practice bank, 4 timed mock exams with countdown auto-submit, question navigator, review flags, and an interactive Mistake Notebook for retrying missed questions.
+- **Flashcards, Notes & Knowledge Map:** 3D-flip spaced-repetition flashcards (`Again` / `Hard` / `Good` / `Easy`), Markdown notes workspace, and hierarchical `Subject -> Chapter -> Topic` Knowledge Map combining live PostgreSQL topic scores with curriculum structure.
 - **Gamification & Community:** XP points, levels, achievement badges, daily/weekly challenges, sample cohort leaderboard + live user rank, and study groups.
-- **Light/Dark Theme & Command Palette:** Global `Ctrl+K` / `⌘K` search palette, collapsible dark navy sidebar, notification center, and light/dark mode toggle.
+- **Global Command Palette & Notifications:** `Ctrl+K` / `⌘K` search palette, collapsible dark navy sidebar, and workspace notifications.
 
 ---
 
@@ -94,8 +95,13 @@ Instead of acting like a generic chatbot that simply hands out answers, OneTutor
 
 ## Frontend & Backend Architecture
 
+![OneTutor System Architecture](./docs/architecture-diagram.svg)
+
+> See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for detailed component diagrams, the closed-loop tutoring sequence, database relationships, and security boundaries.
+
 ```text
 a-tutor-for-every-learner/
+├── start-dev.ps1                # One-command Windows first-run setup & launcher
 ├── backend/
 │   ├── keploy/                  # Keploy v2 keploy.yaml & HTTP YAML test cases
 │   ├── prisma/
@@ -119,9 +125,13 @@ a-tutor-for-every-learner/
 │       ├── components/          # Collapsible Sidebar, TopBar, CommandPalette, UI primitives, RichTutorContent
 │       ├── context/             # AuthContext, ThemeContext, ToastContext, LearningOSContext
 │       ├── data/                # Typed demo courses (12/72), question bank (108), community datasets
-│       └── pages/               # Landing, Auth, Home, Tutor, Studio, Practice, Intelligence, Community, Admin
+│       └── pages/               # Route-split pages: Landing, Auth, Home, Tutor, Studio, Practice, Intelligence, Community, Admin
 ├── deploy/                      # Caddyfile.xyz, nginx-xyz.conf, docker-compose.xyz.yml
-├── docs/API.md                  # REST API documentation
+├── docs/
+│   ├── API.md                   # REST API documentation
+│   ├── ARCHITECTURE.md          # Detailed system architecture & Mermaid diagrams
+│   ├── architecture-diagram.svg # Vector architecture overview diagram
+│   └── screenshots/             # Genuine UI captures from running localhost app
 └── n8n/workflows/               # Exportable n8n workflow JSON templates
 ```
 
@@ -167,7 +177,14 @@ CORS_ORIGIN="http://localhost:5173"
 
 ## Running Locally
 
-### 1. Initialize & Seed PostgreSQL
+### Option A: One-Command Setup (Windows PowerShell)
+From the repository root, run the hardened startup script. It verifies Node.js, initializes `backend/.env` from `backend/.env.example` if missing, installs dependencies when absent, generates Prisma Client, initializes and seeds Embedded PostgreSQL on first run, and launches database, backend (`:5000`), and frontend (`:5173`):
+```powershell
+.\start-dev.ps1
+```
+
+### Option B: Manual Setup
+#### 1. Initialize & Seed PostgreSQL
 **Using built-in Embedded PostgreSQL:**
 ```bash
 cd backend
@@ -177,7 +194,7 @@ npm run dev:db
 ```
 *(Or against your own PostgreSQL instance: `npx prisma generate && npx prisma migrate deploy && npm run prisma:seed`.)*
 
-### 2. Start Backend & Frontend
+#### 2. Start Backend & Frontend
 ```bash
 # Terminal 1 (backend/)
 npm run dev
@@ -217,23 +234,33 @@ cd ../frontend && npm run build
 
 ## Hackathon Sponsor Integrations
 
-- **Google Gemini (`GEMINI_API_KEY`):** Powers adaptive Socratic tutoring, 4 tutor personalities, multilingual responses, quiz generation, and short-answer evaluation ([gemini.service.ts](backend/src/services/gemini.service.ts)). Falls back transparently to a local pedagogical engine if no key is configured.
-- **Olostep (`OLOSTEP_API_KEY`):** Searches permitted public websites (`/v1/searches`) and extracts Markdown content (`/v1/scrapes`) into `LearningResource` records to ground AI Tutor explanations with clickable source citations ([olostep.service.ts](backend/src/services/olostep.service.ts)).
-- **n8n (`N8N_WEBHOOK_URL`, `N8N_WEBHOOK_SECRET`):** Automates daily study reminders, weekly progress reports, weak-topic revision alerts, quiz completion notifications, and study plan syncs ([n8n.service.ts](backend/src/services/n8n.service.ts), [n8n/workflows/](n8n/workflows/)). All deliveries are honestly audited in `AutomationLog`.
+- **Google Gemini (`GEMINI_API_KEY`):** Powers adaptive Socratic tutoring, 4 tutor personalities, multilingual responses, quiz generation, and short-answer evaluation ([gemini.service.ts](backend/src/services/gemini.service.ts)). **Fallback behavior:** When `GEMINI_API_KEY` is unset (the default local configuration), the platform runs transparently in **`adaptive-fallback` mode** (`aiProvider: "adaptive-fallback"`), preserving the full PostgreSQL-backed tutoring and assessment flow; live Gemini responses activate automatically once a valid key is supplied, and Gemini integration paths are tested in `backend/tests/integrations.test.ts` using local HTTP mocks.
+- **Olostep (`OLOSTEP_API_KEY`):** Searches permitted public websites (`/v1/searches`) and extracts Markdown content (`/v1/scrapes`) into `LearningResource` records to ground AI Tutor explanations with clickable source citations ([olostep.service.ts](backend/src/services/olostep.service.ts)). Requires an `OLOSTEP_API_KEY` for live requests and is verified with local HTTP mocks in automated tests.
+- **n8n (`N8N_WEBHOOK_URL`, `N8N_WEBHOOK_SECRET`):** Automates daily study reminders, weekly progress reports, weak-topic revision alerts, quiz completion notifications, and study plan syncs ([n8n.service.ts](backend/src/services/n8n.service.ts), [n8n/workflows/](n8n/workflows/)). Deliveries are audited in `AutomationLog` and tested against local HTTP webhook mocks when no live n8n URL is configured.
 - **Keploy:** Defines `api.keploy.io/v1beta1` `kind: Http` test specs in [backend/keploy/](backend/keploy/) with repeatable execution via `npm run test:keploy`.
 - **Bitsbee Ops (Optional):** Investigated `ops.homingo.co.in`; because no public third-party REST orchestration API exists, it is documented as optional alongside a local PostgreSQL-backed human-supervised `AgentApprovalTask` approval queue (`/api/integrations/approvals`).
-- **.xyz Domain Readiness:** Reverse-proxy & automatic TLS templates provided in [deploy/](deploy/) (`Caddyfile.xyz`, `nginx-xyz.conf`, `docker-compose.xyz.yml`). No `.xyz` domain is registered by default.
+- **.xyz Domain Readiness:** Reverse-proxy & automatic TLS templates provided in [deploy/](deploy/) (`Caddyfile.xyz`, `nginx-xyz.conf`, `docker-compose.xyz.yml`). No `.xyz` domain is currently registered or deployed.
 
 ---
 
 ## Screenshots
 
-| View | Preview |
-| :--- | :--- |
-| **Landing & Showcase** | `![Landing Page](docs/screenshots/landing-placeholder.png)` *(Add screenshot after capturing)* |
-| **Home Command Center** | `![Home Command Center](docs/screenshots/home-dashboard-placeholder.png)` *(Add screenshot after capturing)* |
-| **AI Tutor Workspace** | `![AI Tutor Studio](docs/screenshots/ai-tutor-placeholder.png)` *(Add screenshot after capturing)* |
-| **Knowledge Map & Analytics** | `![Knowledge Intelligence](docs/screenshots/analytics-placeholder.png)` *(Add screenshot after capturing)* |
+All screenshots below were captured directly from the live running OneTutor application at `http://localhost:5173`.
+
+### Landing Page
+![OneTutor Landing Page](./docs/screenshots/01-landing-page.png)
+
+### Home Command Center
+![OneTutor Home Command Center](./docs/screenshots/02-home-command-center.png)
+
+### AI Tutor Studio
+![OneTutor AI Tutor Studio](./docs/screenshots/03-ai-tutor-studio.png)
+
+### Quiz Arena
+![OneTutor Quiz Arena](./docs/screenshots/04-quiz-arena.png)
+
+### Interactive Knowledge Map
+![OneTutor Interactive Knowledge Map](./docs/screenshots/05-knowledge-map.png)
 
 ---
 

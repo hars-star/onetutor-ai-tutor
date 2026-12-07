@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="OneTutor System Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="680" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">OneTutor — System Architecture &amp; Closed-Loop Data Flow</text>
+  <text x="48" y="80" fill="#93C5FD" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500">React + Vite Frontend  ·  Express + TypeScript REST API  ·  Gemini + Olostep + n8n Services  ·  PostgreSQL + Prisma ORM</text>
+
+  <!-- Layer 1: Frontend -->
+  <rect x="48" y="108" width="660" height="108" rx="14" fill="#111C3A" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="68" y="134" fill="#60A5FA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">1. PRESENTATION LAYER (FRONTEND)</text>
+  <text x="68" y="158" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">React 19 · TypeScript · Vite · Tailwind CSS · Recharts</text>
+  <rect x="68" y="172" width="144" height="28" rx="7" fill="#1E3A8A"/><text x="140" y="190" text-anchor="middle" fill="#DBEAFE" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Home Command Center</text>
+  <rect x="224" y="172" width="136" height="28" rx="7" fill="#1E3A8A"/><text x="292" y="190" text-anchor="middle" fill="#DBEAFE" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">AI Tutor Studio (4 Modes)</text>
+  <rect x="372" y="172" width="150" height="28" rx="7" fill="#1E3A8A"/><text x="447" y="190" text-anchor="middle" fill="#DBEAFE" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Quiz &amp; Mock Exam Arena</text>
+  <rect x="534" y="172" width="154" height="28" rx="7" fill="#1E3A8A"/><text x="611" y="190" text-anchor="middle" fill="#DBEAFE" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Knowledge Map &amp; Admin</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="378" y1="216" x2="378" y2="246" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="392" y="236" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11">REST / JSON + Bearer JWT</text>
+
+  <!-- Layer 2: Backend API -->
+  <rect x="48" y="252" width="660" height="114" rx="14" fill="#111C3A" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="68" y="278" fill="#A5B4FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">2. API &amp; SECURITY LAYER (BACKEND)</text>
+  <text x="68" y="302" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Node.js · Express 4 · TypeScript · Zod · Helmet · Rate Limiters</text>
+  <rect x="68" y="318" width="150" height="30" rx="7" fill="#312E81"/><text x="143" y="337" text-anchor="middle" fill="#E0E7FF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">JWT + tokenVersion Auth</text>
+  <rect x="230" y="318" width="142" height="30" rx="7" fill="#312E81"/><text x="301" y="337" text-anchor="middle" fill="#E0E7FF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">RBAC (STUDENT/ADMIN)</text>
+  <rect x="384" y="318" width="150" height="30" rx="7" fill="#312E81"/><text x="459" y="337" text-anchor="middle" fill="#E0E7FF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">/tutor · /quizzes · /progress</text>
+  <rect x="546" y="318" width="142" height="30" rx="7" fill="#312E81"/><text x="617" y="337" text-anchor="middle" fill="#E0E7FF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">/research · /automation</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="378" y1="366" x2="378" y2="396" stroke="#A78BFA" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Layer 3: Intelligence & Integrations -->
+  <rect x="48" y="402" width="660" height="118" rx="14" fill="#111C3A" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="68" y="428" fill="#C4B5FD" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">3. AI, ADAPTIVE PEDAGOGY &amp; SPONSOR SERVICES (SERVER-SIDE ONLY)</text>
+  <rect x="68" y="444" width="150" height="60" rx="9" fill="#1E1B4B" stroke="#7C3AED"/><text x="143" y="468" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">Google Gemini</text><text x="143" y="486" text-anchor="middle" fill="#C4B5FD" font-family="Inter, Arial, sans-serif" font-size="10">@google/genai + fallback</text>
+  <rect x="228" y="444" width="150" height="60" rx="9" fill="#1E1B4B" stroke="#3B82F6"/><text x="303" y="468" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">Adaptive Engine</text><text x="303" y="486" text-anchor="middle" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="10">Mastery &amp; Difficulty</text>
+  <rect x="388" y="444" width="150" height="60" rx="9" fill="#1E1B4B" stroke="#0EA5E9"/><text x="463" y="468" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">Olostep API</text><text x="463" y="486" text-anchor="middle" fill="#BAE6FD" font-family="Inter, Arial, sans-serif" font-size="10">Web Search &amp; Citations</text>
+  <rect x="548" y="444" width="140" height="60" rx="9" fill="#1E1B4B" stroke="#10B981"/><text x="618" y="468" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">n8n Webhooks</text><text x="618" y="486" text-anchor="middle" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-size="10">Reminders &amp; Reports</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="378" y1="520" x2="378" y2="550" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Layer 4: PostgreSQL + Prisma -->
+  <rect x="48" y="556" width="660" height="92" rx="14" fill="#0B132B" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="68" y="582" fill="#7DD3FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">4. DATA PERSISTENCE LAYER — POSTGRESQL 17 + PRISMA ORM</text>
+  <text x="68" y="606" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">16 Relational Models: Users · StudentProfile · Subject · Topic · Conversation · Message · Quiz · Question</text>
+  <text x="68" y="628" fill="#94A3B8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">QuizAttempt · StudentAnswer · LearningProgress · StudyPlan · DailyActivity · LearningResource · AutomationLog · AgentApprovalTask</text>
+
+  <!-- Right Panel: Closed-Loop Learning Cycle + QA -->
+  <rect x="742" y="108" width="330" height="360" rx="16" fill="#111C3A" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="766" y="138" fill="#C4B5FD" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">CLOSED-LOOP MASTERY CYCLE</text>
+
+  <rect x="766" y="158" width="282" height="44" rx="10" fill="url(#accentGrad)"/><text x="907" y="184" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">1. DIAGNOSE Knowledge Gaps</text>
+  <rect x="766" y="214" width="282" height="44" rx="10" fill="#1E293B" stroke="#3B82F6"/><text x="907" y="240" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">2. EXPLAIN (EN / HI / GU · 4 Modes)</text>
+  <rect x="766" y="270" width="282" height="44" rx="10" fill="#1E293B" stroke="#6366F1"/><text x="907" y="296" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">3. PRACTICE (MCQ + Short Answer)</text>
+  <rect x="766" y="326" width="282" height="44" rx="10" fill="#1E293B" stroke="#8B5CF6"/><text x="907" y="352" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">4. VERIFY Accuracy &amp; Consistency</text>
+  <rect x="766" y="382" width="282" height="44" rx="10" fill="#1E293B" stroke="#10B981"/><text x="907" y="408" text-anchor="middle" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">5. ADAPT Difficulty &amp; Study Plan</text>
+  <text x="907" y="450" text-anchor="middle" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11">Time spent alone never counts as mastery</text>
+
+  <!-- Right Bottom Panel: Automated Testing & Governance -->
+  <rect x="742" y="492" width="330" height="156" rx="16" fill="#0B132B" stroke="#475569" stroke-width="1.5"/>
+  <text x="766" y="522" fill="#93C5FD" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">QUALITY, TESTING &amp; GOVERNANCE</text>
+  <text x="766" y="550" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">• Vitest + Supertest (17 PostgreSQL Tests)</text>
+  <text x="766" y="576" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">• Keploy v2 HTTP YAML Suite (6 Flows)</text>
+  <text x="766" y="602" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">• Human-Supervised Approval Queue</text>
+  <text x="766" y="628" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11">Docker Compose + .xyz Caddy/Nginx TLS ready</text>
+</svg>
