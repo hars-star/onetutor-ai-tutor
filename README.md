@@ -165,7 +165,7 @@ DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5432/tutor_db?schema=publ
 JWT_SECRET="replace-with-a-strong-64-char-random-secret-in-production"
 JWT_EXPIRES_IN="7d"
 GEMINI_API_KEY="your-google-gemini-api-key"
-GEMINI_MODEL="gemini-2.5-flash"
+GEMINI_MODEL="gemini-3.5-flash-lite"
 OLOSTEP_API_KEY="your-olostep-api-key"
 N8N_WEBHOOK_URL="https://your-n8n-instance.app.n8n.cloud/webhook/onetutor-events"
 N8N_WEBHOOK_SECRET="replace-with-shared-n8n-webhook-secret"

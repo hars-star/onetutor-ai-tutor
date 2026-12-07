@@ -14,7 +14,7 @@ const envSchema = z.object({
     .default('dev-tutor-secret-key-change-in-production-32chars'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   GEMINI_API_KEY: z.string().optional().default(''),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   OLOSTEP_API_KEY: z.string().optional().default(''),
   OLOSTEP_BASE_URL: z.string().default('https://api.olostep.com/v1'),
   N8N_WEBHOOK_URL: z.string().optional().default(''),
