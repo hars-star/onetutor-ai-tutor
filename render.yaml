@@ -1,0 +1,32 @@
+databases:
+  - name: onetutor-db
+    databaseName: tutor_db
+    user: postgres
+    plan: free
+
+services:
+  - type: web
+    name: onetutor-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npx tsx prisma/seed.ts && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: onetutor-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: APP_DOMAIN
+        value: onetutorhub.xyz
+      - key: CORS_ORIGIN
+        value: https://onetutorhub.xyz,https://www.onetutorhub.xyz
