@@ -1,7 +1,7 @@
 databases:
   - name: onetutor-db
     databaseName: tutor_db
-    user: postgres
+    user: onetutor_user
     plan: free
 
 services:
